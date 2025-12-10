@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>FinanceSense - Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; }
+    #chat { border: 1px solid #ddd; padding: 1rem; height: 60vh; overflow:auto; background:#fafafa; }
+    .msg { margin: 0.5rem 0; }
+    .user { text-align: right; color: #0b6; }
+    .bot { text-align: left; color: #036; }
+    #input { width: 100%; padding: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>FinanceSense</h1>
+  <p>Simple frontend for the Finance chatbot. Make sure backend is running on <code>http://localhost:8000</code>.</p>
+  <div id="chat"></div>
+  <input id="input" placeholder="Ask about stocks, investing, financial terms..." />
+  <script>
+    const chat = document.getElementById('chat');
+    const input = document.getElementById('input');
+    function append(role, text){
+      const d = document.createElement('div');
+      d.className = 'msg ' + (role==='user'?'user':'bot');
+      d.textContent = (role==='user'?'You: ':'Bot: ') + text;
+      chat.appendChild(d);
+      chat.scrollTop = chat.scrollHeight;
+    }
+    input.addEventListener('keydown', async (e)=>{
+      if(e.key==='Enter' && input.value.trim()){
+        const msg = input.value.trim();
+        append('user', msg);
+        input.value = '';
+        append('bot', '... thinking ...');
+        const resp = await fetch('/chat', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({message: msg, session_id: 'demo'})
+        });
+        const txt = await resp.json();
+        // remove the '... thinking ...' placeholder
+        chat.querySelectorAll('.msg').forEach(n => { if(n.textContent.includes('... thinking ...')) n.remove(); });
+        append('bot', txt.reply);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What is a stock?",
+    "answer": "A stock represents ownership in a company. Stockholders may receive dividends and can benefit from stock price appreciation."
+  },
+  {
+    "question": "What is P/E ratio?",
+    "answer": "Price-to-Earnings ratio (P/E) is market price per share divided by earnings per share (EPS). It is used to value how expensive a stock is relative to earnings."
+  },
+  {
+    "question": "What is EBITDA?",
+    "answer": "EBITDA stands for Earnings Before Interest, Taxes, Depreciation, and Amortization. It's used as a proxy for operating performance."
+  },
+  {
+    "question": "What is diversification?",
+    "answer": "Diversification is the practice of spreading investments across assets to reduce unsystematic risk."
+  },
+  {
+    "question": "What is DCF valuation?",
+    "answer": "Discounted Cash Flow (DCF) values a company by projecting its future cash flows and discounting them back to present value using a discount rate."
+  }
+]

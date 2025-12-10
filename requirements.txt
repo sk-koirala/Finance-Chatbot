@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+openai
+python-dotenv
+scikit-learn
+numpy
+aiohttp
+python-multipart
